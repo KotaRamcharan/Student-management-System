@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import com.example.demo.models.registration;
 import com.example.demo.repository.registrationrepository;
 import com.example.demo.service.registration_service;
+
+import jakarta.transaction.Transactional;
 @Service
 public class registration_service_impli implements registration_service {
 	final registrationrepository repo;
@@ -26,25 +28,25 @@ public class registration_service_impli implements registration_service {
 		repo.saveAll(reg);
 		return "Successfully inserted";
 	}
-
+	@Transactional
 	@Override
 	public String deletebyid(Integer id) {
 		repo.deleteById(id);
 		return "Successfully Deleted:"+id;
 	}
-
+	@Transactional
 	@Override
 	public String deletebyemail(String email) {
 		repo.deleteByEmail(email);
 		return "Successfully Deleted:"+email;
 	}
-
+	@Transactional
 	@Override
 	public String deletebymobilenumber(Long mobilenumber) {
 		repo.deleteByMobilenumber(mobilenumber);
 		return "Successfully Deleted:"+mobilenumber;
 	}
-
+	@Transactional
 	@Override
 	public String deletebyusername(String username) {
 		repo.deleteByUsername(username);
@@ -79,5 +81,24 @@ public class registration_service_impli implements registration_service {
 	 public List<registration>getalldetails(){
 		 return repo.findAll();
 	 }
-
+	 @Override
+	 public String updateregistrationbyid(Integer id, registration r) {
+		 Optional<registration> olddata = repo.findById(id);
+		 if(olddata.isPresent()) {
+			 registration existingdata = olddata.get();
+			 existingdata.setFirstname(r.getFirstname());
+			 existingdata.setLastname(r.getLastname());
+			 existingdata.setEmail(r.getEmail());
+			 existingdata.setMobilenumber(r.getMobilenumber());
+			 existingdata.setPassword(r.getPassword());
+			 existingdata.setUsername(r.getUsername());
+			 existingdata.setGender(r.getGender());
+			 repo.save(existingdata);
+			 
+		 }
+		 else {
+			System.out.println("Data not found");
+		 }
+		 return "Successfully updated";
+	 }
 }

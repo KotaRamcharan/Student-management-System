@@ -23,6 +23,6 @@ public String registrations(ArrayList<registration> reg);
   public List<registration>getalldetails();
  
 //updating the data
- 
+  public String updateregistrationbyid(Integer id, registration r);
  
 }
